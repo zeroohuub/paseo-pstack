@@ -17,6 +17,8 @@ On DeepSeek Harness, read the [platform mapping](../poteto-mode/references/dsh-t
 
 On Vibe, read the [platform mapping](../poteto-mode/references/vibe-tools.md), including its per-skill notes, before following this skill.
 
+**In Paseo:** Read [Paseo tools](../poteto-mode/references/paseo-tools.md). Resolve worker profiles in Phase A instead of reading the sheet. Only the Orchestrator launches the Phase B wave, via `create_agent`, and uses one managed worktree per writer. End the turn for callbacks and include the dispatch ledger in Phase D. A leaf returns new slices or verification needs to the Orchestrator.
+
 ## Start
 
 Open a todolist with one entry per phase before launching anything.

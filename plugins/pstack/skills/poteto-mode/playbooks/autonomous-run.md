@@ -2,6 +2,8 @@
 
 **You own the exit condition. Define done, then drive to it without stopping.**
 
+**In Paseo:** For step 2, use [Paseo tools](../references/paseo-tools.md) instead of a native watcher or loop. The Orchestrator confirms a PR subscription for PR events or a bounded heartbeat for timed checks. Record the URLs or IDs, yield for notifications, and remove watches or timers on completion or stop. Without a matching wake source, apply step 2's active-turn limit.
+
 1. State the exit condition as a checkable predicate before the first iteration (tests green, repro fixed, all N PRs merged, pixel-diff zero).
 2. Pick the wake mechanism using Claude Code's `loop` skill (a built-in, not a pstack skill). An event to watch (CI, a merge, a ref advancing) gets a watcher subagent that wakes you on the event, with a long time-based heartbeat as fallback. No event gets a fixed-interval heartbeat sized to when the result is worth re-checking. When the session cannot wake itself after the turn ends, there is no wake mechanism to pick. Say so before the first iteration, and run only while the turn is active. Pick each subagent's reasoning level for the job, per the Subagents section.
 3. Each iteration makes the smallest change the evidence justifies, verifies it against the predicate, commits if it advanced, discards changes that didn't help. Belt-and-suspenders that "might help" gets reverted, not left to ride.

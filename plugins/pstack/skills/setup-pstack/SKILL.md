@@ -1,6 +1,6 @@
 ---
 name: setup-pstack
-description: Configure which models pstack uses per role. Detects available models and writes the current runtime's override sheet. Use for /setup-pstack, "configure pstack models", changing pstack's model choices, or turning the SessionStart hook on or off.
+description: Audit Paseo agent profiles or configure a standalone runtime's per-role model sheet. Use for /setup-pstack or explicit pstack model and setup questions.
 ---
 
 # Setup pstack
@@ -20,6 +20,16 @@ On OpenCode 2, read the [platform mapping](../poteto-mode/references/opencode-to
 On Vibe, read the [platform mapping](../poteto-mode/references/vibe-tools.md), including its per-skill notes, before following this skill.
 
 On Freehand, read the [platform mapping](../poteto-mode/references/freehand-tools.md), including its per-skill notes, before following this skill. If the relative link is missing, find `poteto-mode` in the skill catalog and open `references/freehand-tools.md` from its directory.
+
+## Paseo mode
+
+In Paseo, follow this section only. No plugin or startup hook is required. Read the [Paseo profile protocol](../poteto-mode/references/paseo-tools.md#resolve-profiles-on-each-dispatch). If profile discovery is unavailable, report the gap and stop.
+
+1. Call `list_profiles`, read every `notes` field, and call `list_providers` for availability. Use `list_models` and `inspect_provider` as needed to confirm models and settings.
+2. Show profile coverage for implementation, independent review, research, escalation, mechanical workers, and diverse panels. Flag unavailable providers, missing roles, or missing enforced read-only modes; do not require fixed profile names or model IDs.
+3. If changes would help, direct the user to **Settings → Host → Agent profiles** on the destination host. Suggest a profile name and **When to use** notes, then have the user choose from that host's supported settings. Do not write model sheets, configure hooks, or edit `~/.paseo/config.json`. Stop here.
+
+## Native runtime setup (outside Paseo only)
 
 Write the current runtime's per-role model override sheet. Each pstack skill names a default model inline; the override sheet adapts those defaults to the models you actually have access to.
 

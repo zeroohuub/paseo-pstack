@@ -2,6 +2,8 @@
 
 **You own the experiment design. Plan, blind, run, synthesize.** Scale the design to the change: skip full evals for mechanical fixes, and use only the controls that can change the merge decision.
 
+**In Paseo:** Only the Orchestrator dispatches through [Paseo tools](../references/paseo-tools.md). Use fresh isolated workspaces and the same resolved profile for matched trials. Wait for notifications. When step 5 requires a judge, use a read-only profile from another vendor. Keep profiles and evidence out of blinded briefs. For step 6, check actual tool reads in each run's host transcript instead of using the Claude Code finder. A Paseo activity summary cannot prove absence of leaks. Report missing evidence as inconclusive.
+
 **Non-negotiables for blinding:**
 
 - None of the words eval, test, judge, experiment, rubric, score, compare, benchmark, candidate, or arena in any directory, file, or prompt the candidate sees.

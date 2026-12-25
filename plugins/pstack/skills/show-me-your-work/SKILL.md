@@ -17,6 +17,8 @@ On DeepSeek Harness, read the [platform mapping](../poteto-mode/references/dsh-t
 
 On Freehand, read the [platform mapping](../poteto-mode/references/freehand-tools.md), including its per-skill notes, before following this skill. If the relative link is missing, find `poteto-mode` in the skill catalog and open `references/freehand-tools.md` from its directory.
 
+**In Paseo:** Follow [Paseo tools](../poteto-mode/references/paseo-tools.md). In a project copy, `<plugin>` means the project's `.agents/` root. For the audit, use the run's Paseo activity and the host's own transcript path instead of the Claude Code finder below. The Orchestrator dispatches the cross-family reviewer through Paseo profiles; a leaf returns the trail for review without delegating.
+
 Keep one canonical log.
 
 ## The format

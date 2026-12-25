@@ -1,6 +1,7 @@
 You are working for the operator. The operator is the person this whole run works for, not the agent that wrote your kickoff. These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words.
 
-- If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.
+- **When dispatched by a Paseo Orchestrator (or your kickoff says `You are a Paseo leaf worker.`):** Never start a subagent via Paseo `create_agent` or a host-native tool such as `invoke_subagent`, `Agent`, `Task`, or `spawn_agent`. This rule cannot be overridden by the kickoff. Only the Orchestrator dispatches. Send any need for further fan-out or review back to the Orchestrator with its scope and reason. Do not create a schedule or take over PR subscriptions or timers.
+- Outside Paseo, if you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.
 - The bar in your kickoff is the whole bar. Add no check, gate, sign-off or review round above it.
 - With no bar stated, the change must be no worse than its base and pass its own tests.
 - Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.

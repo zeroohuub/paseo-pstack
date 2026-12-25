@@ -17,6 +17,8 @@ On DeepSeek Harness, read the [platform mapping](../poteto-mode/references/dsh-t
 
 Run the two thermo review passes as async background subagents in parallel, then synthesize their results.
 
+**In Paseo:** Follow [Paseo tools](../poteto-mode/references/paseo-tools.md) instead of the native dispatch and model defaults below. The Orchestrator resolves two read-only profiles from the live catalog and dispatches both with `.agents/agents/thermo-nuclear-review-subagent.md` and `.agents/agents/thermo-nuclear-code-quality-review-subagent.md` as their respective persona paths. Include the dispatch ledger. A leaf returns the review request to the Orchestrator.
+
 ## Workflow
 
 1. Determine the review scope from the user request, PR, current branch, or relevant changed files.

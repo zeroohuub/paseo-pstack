@@ -15,6 +15,8 @@ On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.
 
 On DeepSeek Harness, read the [platform mapping](../poteto-mode/references/dsh-tools.md), including its per-skill notes, before following this skill. If the relative link is missing, find `poteto-mode` in the skill catalog and open `references/dsh-tools.md` from its directory.
 
+**In Paseo:** Only the Orchestrator runs [Arena](../arena/SKILL.md) through [Paseo tools](../poteto-mode/references/paseo-tools.md). A leaf returns the competing designs and the question for the panel.
+
 Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
 
 For a large or contested design, run the **arena** skill instead of sketching alone.

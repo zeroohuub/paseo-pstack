@@ -9,7 +9,7 @@ Answer the user's question about pstack, hand them a prompt they can send, and l
 
 A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`poteto-mode`](../poteto-mode/SKILL.md) and do the work under it.
 
-This file maps questions to the installed skills, playbooks, and platform mappings that own the answers. Read the matching source before answering. Its instructions take precedence over this map and any upstream guide, which describes Cursor and may differ from this port. The local links point into the installed plugin, so give the user the file's public copy: `https://github.com/michael-denyer/pstack-claude/blob/main/plugins/pstack/` followed by its path relative to the plugin root.
+This file maps questions to the bundled skills, playbooks, and platform mappings that own the answers. Read the matching local source before answering; it takes precedence over this map and upstream guides. Link the local source rather than assuming the public upstream copy has the same instructions.
 
 ## Find out what they need
 
@@ -23,16 +23,20 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- For model or routing questions, identify the runtime and installation type, then read [`setup-pstack`](../setup-pstack/references/runtimes.md) for the sheet's location and how that runtime loads it. Check that configuration before saying whether defaults or overrides apply.
+- For model or routing questions in Paseo, read [Paseo tools](../poteto-mode/references/paseo-tools.md) and [setup-pstack](../setup-pstack/SKILL.md) first. Check live profiles rather than a sheet. Outside Paseo, identify the runtime and read [Other runtimes](../setup-pstack/references/runtimes.md) for sheet loading.
 - No project `verify` or `verify-*` skill or other app harness means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
-When the model sheet is missing and it matters, ask whether the user wants to pick a model for each role and a default effort now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:
+Outside Paseo, when the model sheet is missing and it matters, ask whether the user wants to pick models and a default effort now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:
 
-- Now: give them `/setup-pstack` to type, and answer their question too.
-- Later: answer their question, and add one line saying every role keeps its default model until they run `/setup-pstack`.
+- Now (outside Paseo): give them `/setup-pstack` to configure the model sheet, and answer their question too.
+- Later (outside Paseo): answer their question, and say each role keeps its default model until they run `/setup-pstack`.
 
 ## Get set up
+
+**Paseo with a project copy:** Copy both bundled trees into the project as `.agents/skills/` and `.agents/agents/`, without overwriting unrelated entries. Confirm that the host exposes the skills and Paseo MCP tools. Invoke `poteto-mode` explicitly or ask the agent to read `.agents/skills/poteto-mode/SKILL.md`. Use [setup-pstack](../setup-pstack/SKILL.md) to audit profiles, not to write a model sheet. Do not install a plugin, use a marketplace, or rely on a startup hook. For cost, choose a suitable lower-cost profile or narrow the panel and report the trade-off.
+
+The following installation and model-sheet advice applies only outside Paseo.
 
 1. Identify the user's runtime and whether they want a native plugin/package or skills-only installation. Read its section in the [README](https://github.com/michael-denyer/pstack-claude/blob/main/README.md#install) or [shared installation reference](https://github.com/michael-denyer/pstack-claude/blob/main/docs/reference.md#shared-skills-installation), then give the matching install command.
 2. Read [`/setup-pstack`](../setup-pstack/SKILL.md), including its [Other runtimes](../setup-pstack/references/runtimes.md) table, before explaining model choices, effort, sheet loading, or automatic routing. For a bundled routing hook or extension, use its persistent `session hook: off` setting in the current runtime's sheet to turn routing off. In a Claude Code cloud session, where the sheet does not persist, set `PSTACK_SESSION_HOOK=off` in the cloud environment instead. After the model sheet, it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
@@ -40,7 +44,7 @@ When the model sheet is missing and it matters, ask whether the user wants to pi
 
 Before giving runtime-specific instructions or adapting a recipe, read the [Codex mapping](../poteto-mode/references/codex-tools.md) or [Pi mapping](../poteto-mode/references/pi-tools.md) when applicable. Their routing sections cover hook trust, extension loading, and skills-only installs. For other runtimes, use the [runtime support reference](https://github.com/michael-denyer/pstack-claude/blob/main/docs/reference.md#runtime-support).
 
-If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack` and pick a lower effort or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which costs less when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
+Outside Paseo, explain the cost of subagents and review panels. Rerun `/setup-pstack` to pick a lower effort or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which costs less when the chat runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
 
 ## Start a task with `/poteto-mode`
 
@@ -118,7 +122,7 @@ Playbooks are step lists inside `/poteto-mode`, not skills, so they have no slas
 - "full autopilot on this queue" runs [Autopilot-full](../poteto-mode/playbooks/autopilot-full.md). "stack them, don't ship" runs [Autopilot-stack](../poteto-mode/playbooks/autopilot-stack.md). Read the selected playbook's merge rules before explaining what runs unattended.
 - "run the eval playbook" runs Eval.
 
-Without `/poteto-mode`, a phrase such as "babysit this pr" can start pstack's standalone [`/babysit`](../babysit/SKILL.md) skill instead. The [Playbooks section](../poteto-mode/SKILL.md#playbooks) lists every playbook and when it applies. Read [Babysit](../poteto-mode/playbooks/babysit.md) or [Shipping](../poteto-mode/playbooks/shipping.md) for the port's PR workflow.
+In Paseo, both [`/babysit`](../babysit/SKILL.md) and `/poteto-mode` route the request to the [Babysit playbook](../poteto-mode/playbooks/babysit.md). Outside Paseo, a direct `/babysit` can run its native single-PR workflow. For other PR routes, see the [Playbooks index](../poteto-mode/SKILL.md#playbooks) and [Shipping](../poteto-mode/playbooks/shipping.md).
 
 pstack has no planning skill. Claude Code's plan mode works alongside it. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
 
@@ -130,7 +134,7 @@ Principles are one-rule skills that `/poteto-mode` reads and cites in its replie
 |---|---|
 | The mode stopped applying after a few turns | Check the current runtime's routing configuration through the sources under Get set up. Without automatic routing, invoke `poteto-mode` for each task. |
 | A question got treated as the next step of the last task | Say "new task", or say the turn doesn't need the mode. |
-| A new model choice had no effect | Read [setup-pstack](../setup-pstack/references/runtimes.md) and the current runtime's mapping, then check its sheet location and loading method. |
+| A new model choice had no effect | In Paseo, run [setup-pstack](../setup-pstack/SKILL.md) to see which live profile matches. Otherwise check the host's [model-sheet instructions](../setup-pstack/references/runtimes.md). |
 | Runs cost more than expected | See the cost paragraph under Get set up. |
 | A skill didn't load on its own | Read its description and the current runtime's skill-loading instructions. Invoke it explicitly when needed; `/poteto-mode` doesn't run every skill. |
 | Parallel agents overwrote each other | Give each agent its own worktree. |

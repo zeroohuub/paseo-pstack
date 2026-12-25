@@ -15,6 +15,8 @@ On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.
 
 On DeepSeek Harness, read the [platform mapping](../poteto-mode/references/dsh-tools.md), including its per-skill notes, before following this skill. If the relative link is missing, find `poteto-mode` in the skill catalog and open `references/dsh-tools.md` from its directory.
 
+**In Paseo:** Follow [Paseo tools](../poteto-mode/references/paseo-tools.md). The Orchestrator dispatches one read-only explorer using live profiles instead of the native call below. A leaf explores its own scope and reports back without delegating.
+
 Explore the codebase to answer "how does X work?" questions.
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.

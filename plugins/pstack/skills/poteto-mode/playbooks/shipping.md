@@ -4,6 +4,8 @@ Resolve the driver skill through [poteto-mode's Non-negotiables](../SKILL.md#non
 
 **You own what lands. Verify each PR independently, land only the verified run from the root, then keep your hands off the stack.** Landing needs the user's landing authority, and each landing is confirmed before the next starts.
 
+**In Paseo:** The Orchestrator assigns independent verifiers through [Paseo tools](../references/paseo-tools.md) and confirms watch coverage for every PR before requesting a merge that can outlast the turn. In step 5, replace `/loop` and `--watch` with those notifications. On entry and each wake, run [watch-pr](../scripts/watch-pr/watch-pr) with `--queued-stack --stack-prs <n,...> --status-only` on GitHub or read Origin checks once. `STATUS` is a snapshot, not `COMPLETE`. Check each row, revalidate the landing revision, and confirm every merge with the forge. Remove watches when done or stopped.
+
 When GitHub refuses GraphQL, as in a Claude Code cloud session where `ship-pr inspect` reports `unavailable`, nothing lands. The watcher still reports PR status there, over REST. Stop at merge-ready, report the limit, and read PR state with the REST commands in [Reading a PR from a Claude Code cloud session](../references/cloud-session-pr-reads.md).
 
 When the session cannot wake itself after the turn ends, nothing watches a request that outlasts the turn. Request no merge that can outlast the turn, queued or automatic, and start no unattended work. A PR that would need one stops at merge-ready, and you report the limit. The limit alone is no reason to cancel a gated merge already pending on entry. If one is still pending when the turn ends, report that nothing watches it.

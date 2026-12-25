@@ -1,6 +1,8 @@
 # Antigravity tool mapping for pstack
 
-The Antigravity CLI (`agy`) loads the native pstack plugin manifest, the skills, and the `SessionStart` hook. Resolve each Claude Code tool, model, and path a pstack skill names here.
+For a native Antigravity CLI (`agy`) plugin install, use the manifest and `SessionStart` hook. A Paseo project copy needs neither.
+
+**In Paseo:** If `list_profiles` and `create_agent` are available, or the kickoff says `You are a Paseo leaf worker.`, use [Paseo tools](paseo-tools.md) for delegation, models, worktrees, wakeups, and PR watching. Skip the native orchestration below, including the model sheet and native dispatch in the per-skill rows. Keep Antigravity's local file and shell tools, `ask_question`, `update_steps`, and transcripts.
 
 ## Tool actions
 

@@ -1,6 +1,6 @@
 ---
 name: automate-me
-description: "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via plugin-dev:skill-development + unslop, optionally pulling fresh evidence from recent transcripts."
+description: "Create or update a personal -mode skill from the user's working conventions, optionally pulling fresh evidence from recent workspace history. Use for automate me or requests to capture a working style as a skill."
 ---
 
 # Automate me
@@ -16,6 +16,8 @@ On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.
 On DeepSeek Harness, read the [platform mapping](../poteto-mode/references/dsh-tools.md), including its per-skill notes, before following this skill. If the relative link is missing, find `poteto-mode` in the skill catalog and open `references/dsh-tools.md` from its directory.
 
 On Freehand, read the [platform mapping](../poteto-mode/references/freehand-tools.md), including its per-skill notes, before following this skill. If the relative link is missing, find `poteto-mode` in the skill catalog and open `references/freehand-tools.md` from its directory.
+
+**In Paseo:** Read [Paseo tools](../poteto-mode/references/paseo-tools.md). The Orchestrator owns step 1, scopes Paseo history and host transcripts to this workspace, and dispatches only sibling read-only readers if needed. Use the host's structured question tool in steps 0 and 2. For steps 0, 4, and 5, use `.agents/skills/` or the active host catalog and its Agent Skills authoring guidance, not a plugin dependency. Readers never edit the skill. Include the dispatch ledger.
 
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 

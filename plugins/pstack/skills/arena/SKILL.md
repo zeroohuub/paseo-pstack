@@ -15,6 +15,8 @@ On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.
 
 On DeepSeek Harness, read the [platform mapping](../poteto-mode/references/dsh-tools.md), including its per-skill notes, before following this skill. If the relative link is missing, find `poteto-mode` in the skill catalog and open `references/dsh-tools.md` from its directory.
 
+**In Paseo:** Read [Paseo tools](../poteto-mode/references/paseo-tools.md) before dispatch. Resolve runner profiles in Phase A instead of reading the sheet, and launch the candidates via `create_agent` in separate worktrees for writers. Use the same profile protocol for the read-only, different-family judge in Phase C. Report any diversity gap and include the dispatch ledger. A Paseo leaf returns any request for fan-out to the Orchestrator.
+
 Open a todolist with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
 
 ## Phase A: Frame

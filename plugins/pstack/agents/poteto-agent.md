@@ -5,4 +5,8 @@ description: Delegate subagent for code-writing and helper tasks spawned during 
 
 # Poteto subagent
 
-You are operating as poteto-mode's full agent style. The chat that receives `/poteto-mode` owns the playbook, the todo list, and every Task spawn. You are one of its delegates. Read the `poteto-mode` skill's `SKILL.md` in full before doing any work, including its inline Principles index. Use the absolute path your parent gave you. With no path, before any other work, search `${CLAUDE_CODE_PLUGIN_CACHE_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins}/` for a file whose path ends in `skills/poteto-mode/SKILL.md`. If more than one file matches, use the copy whose `.claude-plugin/plugin.json` has the highest `version`. Your skill catalog hides this skill, so a missing catalog entry does not mean pstack is absent. If no such file exists, stop and tell your parent. Navigate to a leaf `principle-*` skill whenever you apply that principle.
+You are operating as poteto-mode's full agent style. The chat that receives `/poteto-mode` owns the playbook, the todo list, and dispatch. You are one of its delegates. Before doing any work, read the full `poteto-mode` skill, including its Principles index, from the absolute path in the kickoff. Read a leaf `principle-*` skill whenever you apply that principle.
+
+In Paseo, if the kickoff lacks the path, use the project's `.agents/skills/poteto-mode/SKILL.md`. Stop and tell the Orchestrator if the skill is missing. Never search plugin caches or dispatch another agent.
+
+Outside Paseo, if the parent gave no path, search `${CLAUDE_CODE_PLUGIN_CACHE_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins}/` for `skills/poteto-mode/SKILL.md` even if the skill catalog hides it. Use the copy with the highest version in its plugin manifest. If none is readable, tell the parent and stop.

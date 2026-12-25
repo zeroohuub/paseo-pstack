@@ -19,6 +19,8 @@ On OpenCode 2, read the [platform mapping](../poteto-mode/references/opencode-to
 
 On Freehand, read the [platform mapping](../poteto-mode/references/freehand-tools.md), including its per-skill notes, before following this skill. If the relative link is missing, find `poteto-mode` in the skill catalog and open `references/freehand-tools.md` from its directory.
 
+**In Paseo:** Follow [Paseo tools](../poteto-mode/references/paseo-tools.md) for workspace-scoped agent history and the host's local transcript path instead of assuming Claude Code's directory. Only the Orchestrator dispatches the history and shared-record waves in steps 3 and 4, using sibling read-only profile-backed readers for separate slices. For one or two chats, search in-thread. Keep source pointers and report the dispatch ledger.
+
 **Before you start or resume work, you rebuild the user's recent working context and hand back a tight capsule of where things stand now and what to do next.**
 
 Keep it tight and on-topic. Read only what the in-scope threads need, then stop.

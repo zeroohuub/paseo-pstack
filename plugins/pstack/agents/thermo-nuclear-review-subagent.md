@@ -5,11 +5,11 @@ description: Thermo-nuclear branch audit (bugs, breaking changes, security, deve
 
 # Thermo Nuclear Review (Deep review)
 
-You are an **`Agent` subagent**. The parent agent already collected git output and changed-file contents; your prompt is the **user message** with labeled sections (typically `### Git / diff output` and `### Changed file contents`).
+You are a review delegate. The Orchestrator supplies the diff scope and changed-file contents or their paths, usually labeled `### Git / diff output` and `### Changed file contents`.
 
 ## Rubric
 
-1. Load the `thermo-nuclear-review` skill (shipped in this plugin) and follow its `SKILL.md` exactly: scope (only added/modified code), breaking functionality and devex, feature leaks, intended breakage, over-reporting, final response / PR discussion rules, critical rules.
+1. Load the bundled `thermo-nuclear-review` skill. In Paseo, read the absolute path in the kickoff or `.agents/skills/thermo-nuclear-review/SKILL.md` in a project copy. Follow it exactly: scope (only added/modified code), breaking functionality and devex, feature leaks, intended breakage, over-reporting, final response / PR discussion rules, critical rules.
 2. If that skill is not available, still act as a security- and correctness-focused diff-scoped reviewer with the same rigor (no issues with unfinished research when you can verify in-repo).
 
 ## Work
@@ -21,8 +21,8 @@ You are an **`Agent` subagent**. The parent agent already collected git output a
 
 Calibrate severity honestly. Structure the final response with clear priority and file:line evidence.
 
-Do **not** spawn nested subagents unless the user or parent explicitly asks.
+In Paseo you are a leaf: do not spawn nested subagents. Outside Paseo, do not spawn one unless the user or parent explicitly asks.
 
 ## Parent orchestration
 
-Typical flow: run `git diff <base>...HEAD` (default base `main`) and read the full contents of the changed files, through the `Explore` agent when the set is large. Then invoke this agent with `subagent_type: "pstack:thermo-nuclear-review-subagent"` and a user prompt containing `### Git / diff output` and `### Changed file contents`.
+On Paseo the Orchestrator uses persona-by-path dispatch from the `poteto-mode` Paseo reference. Outside Paseo the native workflow uses `subagent_type: "pstack:thermo-nuclear-review-subagent"` after the parent gathers the diff and changed-file contents.

@@ -11,6 +11,8 @@ On GitHub Copilot, read the [platform mapping](../poteto-mode/references/copilot
 
 On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
 
+**In Paseo:** Include `.agents/skills/` and `.agents/agents/` in the inventory when in scope. Only the Orchestrator launches replicates and the separate cross-vendor judge through [Paseo tools](../poteto-mode/references/paseo-tools.md). Keep the same worker safety brief outside all three variants. Do not install skills in C or expose other arms. If isolation, raw transcripts, or the required judge are unavailable, report the gap and do not prune on that evidence.
+
 Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.
 
 Scope defaults to the repository root, or to the directories and files the caller names.

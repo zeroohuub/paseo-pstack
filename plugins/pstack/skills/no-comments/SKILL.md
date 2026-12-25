@@ -15,6 +15,8 @@ On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.
 
 On DeepSeek Harness, read the [platform mapping](../poteto-mode/references/dsh-tools.md), including its per-skill notes, before following this skill. If the relative link is missing, find `poteto-mode` in the skill catalog and open `references/dsh-tools.md` from its directory.
 
+**In Paseo:** Only the Orchestrator dispatches. Follow [Paseo tools](../poteto-mode/references/paseo-tools.md) for profile selection and use the destination project's `.agents/skills/poteto-mode/worker.md` and `.agents/agents/comment-sicko.md` in the kickoff. A read-only reviewer reports proposed deletions with evidence rather than editing. If using a comment-only writer, isolate its edits in its own worktree. The Orchestrator applies accepted changes. This replaces step 1's native dispatch and model instructions. A leaf reports the need for this pass instead of spawning it.
+
 Spawn comment-sicko. Act on accepted findings.
 
 Defer to comment-sicko's fresh perspective.
