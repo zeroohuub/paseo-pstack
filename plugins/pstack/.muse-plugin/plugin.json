@@ -241,6 +241,11 @@
         "enabledDefault": true
       },
       {
+        "id": "principle-reuse-before-reimplementing",
+        "path": "skills/principle-reuse-before-reimplementing/SKILL.md",
+        "enabledDefault": true
+      },
+      {
         "id": "principle-separate-before-serializing-shared-state",
         "path": "skills/principle-separate-before-serializing-shared-state/SKILL.md",
         "enabledDefault": true
